@@ -5,6 +5,16 @@ development board based on Samsung Exynos850.
 
 Status: Work in Progress / Experimental
 
+## Update the Vendor 5.10 Kernel on Debian
+
+Run the computer-side commands from the repository root. Use a new build name for each update.
+
+1. **Build on your computer.** Run `bash tools/linux510/build-images.sh e850-test1 --boot-only` to compile the kernel and package the boot image and matching modules.
+2. **Install the modules from your computer.** While the board is running Debian, run `bash tools/linux510/update-drivers.sh e850-test1`. The default USB SSH address is `e850@192.168.7.1`.
+3. **Flash and verify.** Run `/usr/local/sbin/to-fastboot` in the board's root shell. When UART shows `Entering fastboot`, run `bash tools/linux510/flash-images.sh e850-test1` on your computer. After reboot, compare the board's `uname -r` with `out/e850-test1/kernel.release`.
+
+For a full Debian reinstall, omit `--boot-only` in step 1, skip step 2, and add `--full` in step 3. This erases `userdata`.
+
 ## E850–DVS 연결 및 포팅 강의 슬라이드
 
 - [웹에서 슬라이드 바로 보기 (20장, 16:9, 편집 가능)](https://philipdekim-ond01.github.io/obsidian-blog/dvs-ondevice-ai/e850-dvs-connection-porting.html) — GitHub Pages에서 HTML 슬라이드를 직접 실행합니다.
