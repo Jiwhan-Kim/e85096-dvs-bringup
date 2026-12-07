@@ -53,7 +53,7 @@ boot_size=$(wc -c < "$boot_image")
 (( boot_size <= 104857600 )) || die "boot.img is too large for the E850-96's 100 MiB boot partition."
 
 fastboot_output=$(sudo fastboot devices)
-mapfile -t devices < <(awk '$2 == "fastboot" {print $1}' <<< "$fastboot_output")
+mapfile -t devices < <(awk '$2 == "fastboot" || ($2 == "Android" && $3 == "Fastboot") {print $1}' <<< "$fastboot_output")
 (( ${#devices[@]} == 1 )) ||
     die "Found ${#devices[@]} fastboot devices. Connect just the E850-96 in LK fastboot and try again."
 
